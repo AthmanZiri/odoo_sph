@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Interest Tree View -->
+    <record id="view_interest_tree" model="ir.ui.view">
+        <field name="name">fursa.interest.tree</field>
+        <field name="model">fursa.interest</field>
+        <field name="arch" type="xml">
+            <list string="Interests" editable="bottom" multi_edit="1">
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="mentee_count"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Interest Form View -->
+    <record id="view_interest_form" model="ir.ui.view">
+        <field name="name">fursa.interest.form</field>
+        <field name="model">fursa.interest</field>
+        <field name="arch" type="xml">
+            <form string="Interest/Sector">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="Interest Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="parent_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="mentee_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Description..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Interest Action -->
+    <record id="action_interest" model="ir.actions.act_window">
+        <field name="name">Interests/Sectors</field>
+        <field name="res_model">fursa.interest</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

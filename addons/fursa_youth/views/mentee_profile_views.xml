@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Mentee Profile List View -->
+    <record id="view_mentee_profile_tree" model="ir.ui.view">
+        <field name="name">fursa.mentee.profile.list</field>
+        <field name="model">fursa.mentee.profile</field>
+        <field name="arch" type="xml">
+            <list string="Youth Profiles" multi_edit="1">
+                <field name="fursa_id" readonly="1"/>
+                <field name="name"/>
+                <field name="email" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="age" optional="hide"/>
+                <field name="gender" optional="hide"/>
+                <field name="occupation_profile" optional="show"/>
+                <field name="profile_completion" widget="progressbar" optional="show"/>
+                <field name="profile_badge" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-info="state == 'draft'" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Mentee Profile Search View -->
+    <!-- <record id="view_mentee_profile_search" model="ir.ui.view">
+        <field name="name">fursa.mentee.profile.search</field>
+        <field name="model">fursa.mentee.profile</field>
+        <field name="arch" type="xml">
+            <search string="Search Youth Profiles">
+                <field name="name"/>
+                <field name="fursa_id"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="skill_ids"/>
+                <field name="interest_ids"/>
+                
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Active Status" name="active_state" domain="[('state', '=', 'active')]"/>
+                
+                <separator/>
+                <filter string="Male" name="male" domain="[('gender', '=', 'male')]"/>
+                <filter string="Female" name="female" domain="[('gender', '=', 'female')]"/>
+                
+                <group expand="0" string="Group By">
+                    <filter string="Gender" name="group_gender" context="{'group_by': 'gender'}"/>
+                    <filter string="Occupation" name="group_occupation" context="{'group_by': 'occupation_profile'}"/>
+                    <filter string="Education Level" name="group_education" context="{'group_by': 'education_level'}"/>
+                    <filter string="Profile Badge" name="group_badge" context="{'group_by': 'profile_badge'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+
+            </search>
+        </field>
+    </record> -->
+    <!-- Mentee Profile Form View -->
+    <record id="view_mentee_profile_form" model="ir.ui.view">
+        <field name="name">fursa.mentee.profile.form</field>
+        <field name="model">fursa.mentee.profile</field>
+        <field name="arch" type="xml">
+            <form string="Youth Profile">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active"/>
+                    <field name="active" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_send_verification_email" type="object" class="oe_stat_button" icon="fa-envelope">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Send</span>
+                                <span class="o_stat_text">Verification</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+                    
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <div class="oe_edit_only">
+                            <label for="name"/>
+                        </div>
+                        <h1>
+                            <field name="name" placeholder="Full Name" required="1"/>
+                        </h1>
+                        <h3>
+                            <field name="fursa_id" readonly="1" class="text-muted"/>
+                        </h3>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="profile_completion" widget="progressbar"/>
+                            <field name="profile_badge" widget="badge" decoration-success="profile_badge == 'gold'" decoration-info="profile_badge == 'silver'" decoration-warning="profile_badge == 'bronze'"/>
+                            <field name="occupation_profile"/>
+                            <span class="o_form_label o_td_label" name="address_name">
+                                <b>Contact Details</b>
+                            </span>
+                            <div class="o_address_format">
+                                <field name="email" widget="email" placeholder="Email" class="o_address_street"/>
+                                <field name="phone" widget="phone" placeholder="Phone" class="o_address_street"/>
+                            </div>
+                            <field name="email_verified" widget="boolean_toggle"/>
+                            <field name="phone_verified" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="date_of_birth"/>
+                            <field name="age" readonly="1"/>
+                            <field name="gender"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Profile" name="profile">
+                            <group>
+                                <group>
+                                    <field name="education_level"/>
+                                    <field name="institution_name"/>
+                                    <field name="field_of_study"/>
+                                </group>
+                                <group>
+                                    <field name="latitude"/>
+                                    <field name="longitude"/>
+                                    <field name="geo_point" readonly="1"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="bio" placeholder="Tell us about yourself..."/>
+                                <field name="work_history" placeholder="Previous work experience..."/>
+                            </group>
+                            <group>
+                                <field name="cv_attachment_id" widget="binary"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Skills &amp; Interests" name="skills">
+                            <group>
+                                <field name="skill_ids" widget="many2many_tags" options="{'color_field': 'category'}"/>
+                                <field name="skill_assessment_id"/>
+                            </group>
+                            <group>
+                                <field name="interest_ids" widget="many2many_tags"/>
+                                <field name="interest_assessment_id"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Privacy &amp; Consent" name="privacy">
+                            <group>
+                                <field name="data_sharing_consent" widget="boolean_toggle"/>
+                                <field name="profile_visibility"/>
+                            </group>
+                            <group>
+                                <field name="registration_source" readonly="1"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Internal Notes" name="notes" groups="fursa_core.group_fursa_program_manager">
+                            <field name="message_ids" widget="mail_thread"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                </div> -->
+            </form>
+        </field>
+    </record>
+
+    <!-- Mentee Profile Kanban View -->
+    <record id="view_mentee_profile_kanban" model="ir.ui.view">
+        <field name="name">fursa.mentee.profile.kanban</field>
+        <field name="model">fursa.mentee.profile</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <field name="fursa_id"/>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="profile_completion"/>
+                <field name="profile_badge"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                <div class="o_kanban_record_subtitle">
+                                    <field name="fursa_id"/> - <field name="email"/>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="profile_badge" widget="badge"/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="profile_completion" widget="progressbar"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+
+    <!-- Mentee Profile Action -->
+    <record id="action_mentee_profile" model="ir.actions.act_window">
+        <field name="name">Youth Profiles</field>
+        <field name="res_model">fursa.mentee.profile</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first youth profile
+            </p>
+            <p>
+                Register youth members to start building your database.
+            </p>
+        </field>
+    </record>
+
+</odoo>

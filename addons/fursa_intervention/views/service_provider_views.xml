@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Service Provider Form View -->
+    <record id="view_service_provider_form" model="ir.ui.view">
+        <field name="name">fursa.service.provider.form</field>
+        <field name="model">fursa.service.provider</field>
+        <field name="arch" type="xml">
+            <form string="Service Provider">
+                <header>
+                    <button name="action_verify" string="Verify Provider" type="object" class="oe_highlight" 
+                            invisible="verification_status != 'pending'" groups="fursa_core.group_fursa_program_manager"/>
+                    <button name="action_reject" string="Reject" type="object" class="btn-danger" 
+                            invisible="verification_status != 'pending'" groups="fursa_core.group_fursa_program_manager"/>
+                    <button name="action_reset" string="Reset to Pending" type="object" 
+                            invisible="verification_status == 'pending'" groups="fursa_core.group_fursa_program_manager"/>
+                    <field name="verification_status" widget="statusbar" statusbar_visible="pending,verified,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-book" name="action_view_programs" type="object" disabled="1">
+                            <field string="Programs" name="program_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <!-- fields removed primarily for debugging -->
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="Provider Name"/>
+                        </h1>
+                        <field name="provider_type" widget="radio" options="{'horizontal': true}"/>
+                    </div>
+                    <group>
+                        <!-- fields removed primarily for debugging -->
+                    </group>
+                    <notebook>
+                        <page string="Geospatial Location" name="geo_location">
+                            <group>
+                                <group>
+                                    <field name="latitude"/>
+                                    <field name="longitude"/>
+                                </group>
+                                <group>
+                                    <field name="geo_point"/>
+                                    <div class="text-muted" colspan="2">
+                                        Note: Coordinates will be used for map display and proximity search.
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Internal Notes" name="internal_notes">
+                            <field name="comment" placeholder="Internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div> -->
+            </form>
+        </field>
+    </record>
+
+    <!-- Service Provider List View -->
+    <record id="view_service_provider_list" model="ir.ui.view">
+        <field name="name">fursa.service.provider.list</field>
+        <field name="model">fursa.service.provider</field>
+        <field name="arch" type="xml">
+            <list string="Service Providers" multi_edit="1">
+                <field name="name"/>
+                <field name="provider_type" optional="show"/>
+                <field name="program_count" optional="hide"/>
+                <field name="verification_status" widget="badge" 
+                       decoration-info="verification_status == 'pending'"
+                       decoration-success="verification_status == 'verified'"
+                       decoration-danger="verification_status == 'rejected'" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Service Provider Search View -->
+    <!-- <record id="view_service_provider_search" model="ir.ui.view">
+        <field name="name">fursa.service.provider.search</field>
+        <field name="model">fursa.service.provider</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="provider_type"/>
+                <filter string="Verified" name="verified" domain="[('verification_status', '=', 'verified')]"/>
+                <filter string="Pending" name="pending" domain="[('verification_status', '=', 'pending')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Type" name="group_type" context="{'group_by': 'provider_type'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'verification_status'}"/>
+                </group>
+                <searchpanel>
+                    <field name="provider_type" icon="fa-building" select="multi" enable_counters="1"/>
+                    <field name="verification_status" icon="fa-check-circle" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record> -->
+
+    <!-- Action -->
+    <record id="action_service_provider" model="ir.actions.act_window">
+        <field name="name">Service Providers</field>
+        <field name="res_model">fursa.service.provider</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register your first Service Provider
+            </p>
+            <p>
+                Manage partners, training providers, and employers in the ecosystem.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_fursa_intervention"
+              name="Interventions"
+              parent="fursa_core.menu_fursa_root"
+              sequence="20"/>
+
+    <menuitem id="menu_service_providers"
+              name="Service Providers"
+              parent="menu_fursa_intervention"
+              action="action_service_provider"
+              sequence="10"/>
+
+</odoo>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Record Rules for Youth - Can only see their own profile -->
+        <record id="rule_mentee_profile_youth_own" model="ir.rule">
+            <field name="name">Youth: Own Profile Only</field>
+            <field name="model_id" ref="model_fursa_mentee_profile"/>
+            <field name="groups" eval="[(4, ref('fursa_core.group_fursa_youth'))]"/>
+            <field name="domain_force">[('partner_id.user_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Record Rules for Mentors - Can see public profiles -->
+        <record id="rule_mentee_profile_mentor" model="ir.rule">
+            <field name="name">Mentor: Public Profiles</field>
+            <field name="model_id" ref="model_fursa_mentee_profile"/>
+            <field name="groups" eval="[(4, ref('fursa_core.group_fursa_mentor'))]"/>
+            <field name="domain_force">[('profile_visibility', '=', 'public')]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Record Rules for Partners - Can see profiles based on visibility -->
+        <record id="rule_mentee_profile_partner" model="ir.rule">
+            <field name="name">Partner: Visible Profiles</field>
+            <field name="model_id" ref="model_fursa_mentee_profile"/>
+            <field name="groups" eval="[(4, ref('fursa_core.group_fursa_partner'))]"/>
+            <field name="domain_force">[('profile_visibility', 'in', ['public', 'partners']), ('data_sharing_consent', '=', True)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Record Rules for Hub Staff - Can see all active profiles -->
+        <record id="rule_mentee_profile_hub_staff" model="ir.rule">
+            <field name="name">Hub Staff: All Active Profiles</field>
+            <field name="model_id" ref="model_fursa_mentee_profile"/>
+            <field name="groups" eval="[(4, ref('fursa_core.group_fursa_hub_staff'))]"/>
+            <field name="domain_force">[('active', '=', True)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Record Rules for Program Managers - Full access -->
+        <record id="rule_mentee_profile_pm" model="ir.rule">
+            <field name="name">Program Manager: All Profiles</field>
+            <field name="model_id" ref="model_fursa_mentee_profile"/>
+            <field name="groups" eval="[(4, ref('fursa_core.group_fursa_program_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- GDPR Request Rules - Youth can only see their own requests -->
+        <record id="rule_gdpr_request_youth" model="ir.rule">
+            <field name="name">Youth: Own GDPR Requests</field>
+            <field name="model_id" ref="model_fursa_gdpr_request"/>
+            <field name="groups" eval="[(4, ref('fursa_core.group_fursa_youth'))]"/>
+            <field name="domain_force">[('mentee_id.partner_id.user_ids', 'in', [user.id])]</field>
+        </record>
+
+    </data>
+</odoo>

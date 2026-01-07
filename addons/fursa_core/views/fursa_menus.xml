@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Main FURSA Menu Root -->
+    <menuitem id="menu_fursa_root"
+              name="FURSA"
+              sequence="10"
+              web_icon="fursa_core,static/description/icon.png"
+              groups="base.group_user,fursa_core.group_fursa_program_manager"/>
+
+</odoo>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Youth Management Menu -->
+    <menuitem id="menu_fursa_youth"
+              name="Youth Management"
+              parent="fursa_core.menu_fursa_root"
+              sequence="10"/>
+
+    <menuitem id="menu_mentee_profiles"
+              name="Youth Profiles"
+              parent="menu_fursa_youth"
+              action="fursa_youth.action_mentee_profile"
+              sequence="10"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_fursa_configuration"
+              name="Configuration"
+              parent="fursa_core.menu_fursa_root"
+              sequence="100"
+              groups="fursa_core.group_fursa_program_manager"/>
+
+    <menuitem id="menu_skills"
+              name="Skills"
+              parent="menu_fursa_configuration"
+              action="fursa_youth.action_skill"
+              sequence="10"/>
+
+    <menuitem id="menu_interests"
+              name="Interests/Sectors"
+              parent="menu_fursa_configuration"
+              action="fursa_youth.action_interest"
+              sequence="20"/>
+
+    <!-- Tools Menu -->
+    <menuitem id="menu_fursa_tools"
+              name="Tools"
+              parent="fursa_core.menu_fursa_root"
+              sequence="90"
+              groups="fursa_core.group_fursa_program_manager"/>
+
+    <menuitem id="menu_duplicate_detection"
+              name="Detect Duplicates"
+              parent="menu_fursa_tools"
+              action="fursa_youth.action_duplicate_detection_wizard"
+              sequence="10"/>
+
+    <menuitem id="menu_bulk_import"
+              name="Bulk Import"
+              parent="menu_fursa_tools"
+              action="fursa_youth.action_bulk_import_wizard"
+              sequence="20"/>
+
+</odoo>

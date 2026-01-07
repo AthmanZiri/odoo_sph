@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Portal: My Profile -->
+    <template id="portal_my_profile" name="My FURSA Profile">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">My Profile</t>
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>My FURSA Profile</h3>
+                                <span class="badge badge-info"><t t-esc="mentee.fursa_id"/></span>
+                            </div>
+                            <div class="card-body">
+                                <!-- Profile Completion Progress -->
+                                <div class="mb-4">
+                                    <label>Profile Completion</label>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" 
+                                             t-attf-style="width: #{mentee.profile_completion}%"
+                                             t-att-aria-valuenow="mentee.profile_completion"
+                                             aria-valuemin="0" aria-valuemax="100">
+                                            <t t-esc="mentee.profile_completion"/>%
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">
+                                        <t t-if="mentee.profile_completion &lt; 50">
+                                            Complete your profile to unlock more opportunities!
+                                        </t>
+                                        <t t-elif="mentee.profile_completion &lt; 75">
+                                            You're doing great! Keep going!
+                                        </t>
+                                        <t t-else="">
+                                            Excellent! Your profile is complete!
+                                        </t>
+                                    </small>
+                                </div>
+
+                                <!-- Basic Info -->
+                                <h5>Basic Information</h5>
+                                <dl class="row">
+                                    <dt class="col-sm-4">Name:</dt>
+                                    <dd class="col-sm-8"><t t-esc="mentee.name"/></dd>
+                                    
+                                    <dt class="col-sm-4">Email:</dt>
+                                    <dd class="col-sm-8"><t t-esc="mentee.email"/></dd>
+                                    
+                                    <dt class="col-sm-4">Phone:</dt>
+                                    <dd class="col-sm-8"><t t-esc="mentee.phone"/></dd>
+                                    
+                                    <dt class="col-sm-4">Age:</dt>
+                                    <dd class="col-sm-8"><t t-esc="mentee.age"/> years</dd>
+                                </dl>
+
+                                <!-- Skills -->
+                                <h5 class="mt-4">Skills</h5>
+                                <div>
+                                    <t t-foreach="mentee.skill_ids" t-as="skill">
+                                        <span class="badge badge-primary mr-1"><t t-esc="skill.name"/></span>
+                                    </t>
+                                    <t t-if="not mentee.skill_ids">
+                                        <p class="text-muted">No skills added yet. Take the skills assessment!</p>
+                                    </t>
+                                </div>
+
+                                <!-- Interests -->
+                                <h5 class="mt-4">Interests</h5>
+                                <div>
+                                    <t t-foreach="mentee.interest_ids" t-as="interest">
+                                        <span class="badge badge-success mr-1"><t t-esc="interest.name"/></span>
+                                    </t>
+                                    <t t-if="not mentee.interest_ids">
+                                        <p class="text-muted">No interests added yet.</p>
+                                    </t>
+                                </div>
+
+                                <!-- Actions -->
+                                <div class="mt-4">
+                                    <a href="/my/profile/edit" class="btn btn-primary">Edit Profile</a>
+                                    <a href="/my/assessments" class="btn btn-secondary">Take Assessments</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <!-- Profile Badge -->
+                        <div class="card mb-3">
+                            <div class="card-body text-center">
+                                <h5>Profile Badge</h5>
+                                <t t-if="mentee.profile_badge == 'gold'">
+                                    <i class="fa fa-trophy fa-3x text-warning"></i>
+                                    <p class="mt-2">Gold Profile</p>
+                                </t>
+                                <t t-elif="mentee.profile_badge == 'silver'">
+                                    <i class="fa fa-medal fa-3x text-secondary"></i>
+                                    <p class="mt-2">Silver Profile</p>
+                                </t>
+                                <t t-elif="mentee.profile_badge == 'bronze'">
+                                    <i class="fa fa-award fa-3x" style="color: #cd7f32;"></i>
+                                    <p class="mt-2">Bronze Profile</p>
+                                </t>
+                                <t t-else="">
+                                    <i class="fa fa-user-circle fa-3x text-muted"></i>
+                                    <p class="mt-2">No Badge Yet</p>
+                                </t>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Stats -->
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Quick Stats</h5>
+                                <p><strong>Skills:</strong> <t t-esc="len(mentee.skill_ids)"/></p>
+                                <p><strong>Interests:</strong> <t t-esc="len(mentee.interest_ids)"/></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

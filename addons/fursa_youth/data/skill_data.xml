@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Technical Skills -->
+        <record id="skill_python" model="fursa.skill">
+            <field name="name">Python Programming</field>
+            <field name="category">technical</field>
+            <field name="description">Programming in Python language</field>
+        </record>
+
+        <record id="skill_javascript" model="fursa.skill">
+            <field name="name">JavaScript</field>
+            <field name="category">technical</field>
+        </record>
+
+        <record id="skill_web_dev" model="fursa.skill">
+            <field name="name">Web Development</field>
+            <field name="category">technical</field>
+        </record>
+
+        <record id="skill_data_analysis" model="fursa.skill">
+            <field name="name">Data Analysis</field>
+            <field name="category">technical</field>
+        </record>
+
+        <!-- Soft Skills -->
+        <record id="skill_communication" model="fursa.skill">
+            <field name="name">Communication</field>
+            <field name="category">soft</field>
+        </record>
+
+        <record id="skill_teamwork" model="fursa.skill">
+            <field name="name">Teamwork</field>
+            <field name="category">soft</field>
+        </record>
+
+        <record id="skill_leadership" model="fursa.skill">
+            <field name="name">Leadership</field>
+            <field name="category">soft</field>
+        </record>
+
+        <record id="skill_problem_solving" model="fursa.skill">
+            <field name="name">Problem Solving</field>
+            <field name="category">soft</field>
+        </record>
+
+        <!-- Digital Literacy -->
+        <record id="skill_ms_office" model="fursa.skill">
+            <field name="name">Microsoft Office</field>
+            <field name="category">digital</field>
+        </record>
+
+        <record id="skill_social_media" model="fursa.skill">
+            <field name="name">Social Media Management</field>
+            <field name="category">digital</field>
+        </record>
+
+        <!-- Vocational Skills -->
+        <record id="skill_carpentry" model="fursa.skill">
+            <field name="name">Carpentry</field>
+            <field name="category">vocational</field>
+        </record>
+
+        <record id="skill_plumbing" model="fursa.skill">
+            <field name="name">Plumbing</field>
+            <field name="category">vocational</field>
+        </record>
+
+        <record id="skill_electrical" model="fursa.skill">
+            <field name="name">Electrical Work</field>
+            <field name="category">vocational</field>
+        </record>
+
+    </data>
+</odoo>

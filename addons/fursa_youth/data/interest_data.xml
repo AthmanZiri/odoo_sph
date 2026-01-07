@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Main Interest Categories -->
+        <record id="interest_technology" model="fursa.interest">
+            <field name="name">Technology &amp; IT</field>
+            <field name="description">Information technology and software development</field>
+        </record>
+
+        <record id="interest_software_dev" model="fursa.interest">
+            <field name="name">Software Development</field>
+            <field name="parent_id" ref="interest_technology"/>
+        </record>
+
+        <record id="interest_data_science" model="fursa.interest">
+            <field name="name">Data Science</field>
+            <field name="parent_id" ref="interest_technology"/>
+        </record>
+
+        <record id="interest_business" model="fursa.interest">
+            <field name="name">Business &amp; Entrepreneurship</field>
+        </record>
+
+        <record id="interest_marketing" model="fursa.interest">
+            <field name="name">Marketing</field>
+            <field name="parent_id" ref="interest_business"/>
+        </record>
+
+        <record id="interest_finance" model="fursa.interest">
+            <field name="name">Finance &amp; Accounting</field>
+            <field name="parent_id" ref="interest_business"/>
+        </record>
+
+        <record id="interest_creative" model="fursa.interest">
+            <field name="name">Creative Arts</field>
+        </record>
+
+        <record id="interest_graphic_design" model="fursa.interest">
+            <field name="name">Graphic Design</field>
+            <field name="parent_id" ref="interest_creative"/>
+        </record>
+
+        <record id="interest_healthcare" model="fursa.interest">
+            <field name="name">Healthcare</field>
+        </record>
+
+        <record id="interest_education" model="fursa.interest">
+            <field name="name">Education &amp; Training</field>
+        </record>
+
+        <record id="interest_agriculture" model="fursa.interest">
+            <field name="name">Agriculture</field>
+        </record>
+
+        <record id="interest_construction" model="fursa.interest">
+            <field name="name">Construction &amp; Trades</field>
+        </record>
+
+    </data>
+</odoo>

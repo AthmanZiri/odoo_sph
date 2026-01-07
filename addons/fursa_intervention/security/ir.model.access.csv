@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_service_provider_user,access_service_provider_user,model_fursa_service_provider,base.group_user,1,0,0,0
+access_service_provider_pm,access_service_provider_pm,model_fursa_service_provider,fursa_core.group_fursa_program_manager,1,1,1,1
+access_service_provider_admin,access_service_provider_admin,model_fursa_service_provider,base.group_system,1,1,1,1

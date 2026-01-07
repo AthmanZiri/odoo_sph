@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Youth/Mentee Group (Portal) -->
+        <record id="group_fursa_youth" model="res.groups">
+            <field name="name">FURSA Youth/Mentee</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+            <field name="comment">Portal users who are youth/mentees in the FURSA system</field>
+        </record>
+
+        <!-- Mentor Group (Portal) -->
+        <record id="group_fursa_mentor" model="res.groups">
+            <field name="name">FURSA Mentor</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+            <field name="comment">Portal users who are mentors in the FURSA system</field>
+        </record>
+
+        <!-- Partner/Employer Group (Portal) -->
+        <record id="group_fursa_partner" model="res.groups">
+            <field name="name">FURSA Partner/Employer</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+            <field name="comment">Portal users who are partners/employers in the FURSA system</field>
+        </record>
+
+        <!-- Youth Hub Staff (Portal - Elevated) -->
+        <record id="group_fursa_hub_staff" model="res.groups">
+            <field name="name">FURSA Hub Staff</field>
+            <field name="implied_ids" eval="[(4, ref('group_fursa_partner'))]"/>
+            <field name="comment">Hub staff with elevated portal access for attendance and case management</field>
+        </record>
+
+        <!-- Program Manager (Backend) -->
+        <record id="group_fursa_program_manager" model="res.groups">
+            <field name="name">FURSA Program Manager</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Backend users with full access to FURSA management features</field>
+        </record>
+
+        <!-- System Administrator (Backend) -->
+        <record id="group_fursa_admin" model="res.groups">
+            <field name="name">FURSA Administrator</field>
+            <field name="implied_ids" eval="[(4, ref('group_fursa_program_manager')), (4, ref('base.group_system'))]"/>
+            <field name="comment">Full system administrators with all FURSA permissions</field>
+        </record>
+
+    </data>
+</odoo>
