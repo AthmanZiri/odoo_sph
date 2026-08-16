@@ -1,0 +1,13 @@
+{
+  "name": "FURSA (Odoo 19) Dev Environment",
+  "user": "ubuntu",
+  "install": "./.cursor/install.sh",
+  "start": "./.cursor/start.sh",
+  "terminals": [
+    {
+      "name": "odoo-logs",
+      "command": "cd /workspace && sudo docker compose logs -f --tail=100 web"
+    }
+  ],
+  "ports": [8069, 8072, 5432]
+}
